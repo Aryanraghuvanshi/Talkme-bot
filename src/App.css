@@ -1,0 +1,65 @@
+/* smooth theme transitions */
+.theme-transition * {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+/* chat bubble improvements */
+.message-bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.4;
+  box-shadow: 0 6px 18px rgba(10, 10, 20, 0.06);
+}
+
+/* user vs bot */
+.message-bubble.user {
+  margin-left: auto;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  color: white;
+}
+
+.message-bubble.bot {
+  margin-right: auto;
+  background: var(--bot-bg, #f3f4f6);
+  color: var(--bot-color, #111827);
+}
+
+/* dark adjustments (applied via App.jsx conditional classes) */
+.bg-gray-800 .message-bubble.bot {
+  --bot-bg: #1f2937;
+  --bot-color: #e5e7eb;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+
+/* loading indicator */
+.loading-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.9;
+  margin-right: 4px;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%, 60%, 100% { opacity: 0.9; transform: translateY(0); }
+  30% { opacity: 0.25; transform: translateY(-2px); }
+}
+
+/* input area */
+.input-area {
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+/* accessibility focus ring */
+button:focus, input:focus, textarea:focus {
+  outline: 3px solid rgba(99,102,241,0.18);
+  outline-offset: 2px;
+}
+
+/* small responsive niceties */
+@media (max-width: 640px) {
+  .message-bubble { max-width: 92%; }
+}
